@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problem Solving Assignment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 40px;
+            transition: background-color 0.5s ease; /* Smooth transition for background color change */
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+            width: 450px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #outputBox {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-left: 5px solid #28a745;
+            border-radius: 4px;
+            min-height: 50px;
+            font-size: 16px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Problem Solving</h2>
+        
+        <div class="btn-group">
+            <button onclick="sumUsingPrompt()">1. Sum of two numbers using prompt()</button>
+            <button onclick="checkOddEven()">2. Odd or even number checker</button>
+            <button onclick="showGreeting()">3. Greeting message based on time</button>
+            <button onclick="generateTable()">4. Multiplication table generator</button>
+            <button onclick="changeBackground()">5. Background color changer</button>
+        </div>
+
+        <div id="outputBox">
+            <em>Results will appear here...</em>
+        </div>
+    </div>
+
+    <script>
+        // Grab the output box so we can write text into it
+        const outputDiv = document.getElementById("outputBox");
+
+        // 1. Sum of two numbers using prompt()
+        function sumUsingPrompt() {
+            let num1 = parseFloat(prompt("Enter the FIRST number:"));
+            let num2 = parseFloat(prompt("Enter the SECOND number:"));
+            
+            if (isNaN(num1) || isNaN(num2)) {
+                outputDiv.innerHTML = "<span style='color:red;'>Error: Please enter valid numbers.</span>";
+            } else {
+                let sum = num1 + num2;
+                outputDiv.innerHTML = `<strong>Result:</strong> The sum of ${num1} and ${num2} is <strong>${sum}</strong>.`;
+            }
+        }
+
+        // 2. Odd or even number checker
+        function checkOddEven() {
+            let num = parseInt(prompt("Enter a number to check:"));
+            
+            if (isNaN(num)) {
+                outputDiv.innerHTML = "<span style='color:red;'>Error: Please enter a valid number.</span>";
+            } else {
+                let status = (num % 2 === 0) ? "Even" : "Odd";
+                outputDiv.innerHTML = `<strong>Result:</strong> The number ${num} is <strong>${status}</strong>.`;
+            }
+        }
+
+        // 3. Greeting message based on current time
+        function showGreeting() {
+            let currentHour = new Date().getHours();
+            let message = "";
+
+            if (currentHour < 12) {
+                message = "Good Morning!";
+            } else if (currentHour < 18) {
+                message = "Good Afternoon!";
+            } else {
+                message = "Good Evening!";
+            }
+            
+            outputDiv.innerHTML = `<strong>Result:</strong> ${message}`;
+        }
+
+        // 4. Multiplication table generator
+        function generateTable() {
+            let num = parseInt(prompt("Enter a number to generate its multiplication table:"));
+            
+            if (isNaN(num)) {
+                outputDiv.innerHTML = "<span style='color:red;'>Error: Please enter a valid number.</span>";
+            } else {
+                let tableHTML = `<strong>Multiplication Table for ${num}:</strong><br><br>`;
+                for (let i = 1; i <= 10; i++) {
+                    tableHTML += `${num} x ${i} = ${num * i}<br>`;
+                }
+                outputDiv.innerHTML = tableHTML;
+            }
+        }
+
+        // 5. Background color changer
+        function changeBackground() {
+            let color = prompt("Enter a background color (e.g., lightblue, pink, #333333):");
+            
+            if (color !== null && color.trim() !== "") {
+                document.body.style.backgroundColor = color;
+                outputDiv.innerHTML = `<strong>Result:</strong> Background color successfully changed to <strong>${color}</strong>.`;
+            } else {
+                outputDiv.innerHTML = "<span style='color:red;'>Error: No color was entered.</span>";
+            }
+        }
+    </script>
+
+</body>
+</html>

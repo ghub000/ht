@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+        }
+
+        .form-container {
+            background: #fff;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #28a745;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+
+        #errorMessages {
+            color: #d9534f;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .success {
+            color: #28a745;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Account Validation</h2>
+        
+        <div id="errorMessages"></div>
+        <div id="successMessage" class="success">Form Submitted Successfully!</div>
+
+        <form id="myForm" novalidate>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter username">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter email">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter password">
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password">
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("myForm").addEventListener("submit", e => {
+            e.preventDefault();
+
+            const { username, email, password, confirmPassword } = e.target.elements;
+            const errorDiv = document.getElementById("errorMessages");
+            const successDiv = document.getElementById("successMessage");
+            
+            const errors = [];
+            const isAnyEmpty = [username, email, password, confirmPassword].some(input => !input.value.trim());
+
+            if (isAnyEmpty) {
+                errors.push("All fields are required.");
+            } else {
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+                    errors.push("Please enter a valid email address.");
+                }
+                if (password.value !== confirmPassword.value) {
+                    errors.push("Passwords must match.");
+                }
+            }
+
+            const hasErrors = errors.length > 0;
+            
+            errorDiv.innerHTML = errors.join("<br>");
+            errorDiv.style.display = hasErrors ? "block" : "none";
+            successDiv.style.display = hasErrors ? "none" : "block";
+
+            if (!hasErrors) {
+                e.target.reset();
+            }
+        });
+    </script>
+
+</body>
+</html>
