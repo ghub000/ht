@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Validation</title>
+    <style>
+        .form-container { background: white; padding: 30px; width: 350px; }
+        h2 { text-align: center; }
+        input, button { width: 100%; padding: 10px; margin-bottom: 10px; }
+        button:hover { background: #218838; }
+        #error { color: red; font-size: 14px; display: none; }
+        #success { color: green; text-align: center; font-weight: bold; display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Account Validation</h2>
+        <div id="error"></div>
+        <div id="success">Form Submitted Successfully!</div>
+
+        <form id="myForm">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Enter username">
+            <label>Email</label>
+            <input type="text" id="email" placeholder="Enter email">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter password">
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm password">
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("myForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            let u = username.value.trim(), em = email.value.trim(),
+                p = password.value, cp = confirmPassword.value;
+
+            let errors = [];
+            if (!u || !em || !p || !cp)   errors.push("All fields are required.");
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) errors.push("Enter a valid email.");
+            if (p && p !== cp)             errors.push("Passwords must match.");
+
+            error.innerHTML   = errors.join("<br>");
+            error.style.display   = errors.length ? "block" : "none";
+            success.style.display = errors.length ? "none"  : "block";
+        });
+    </script>
+
+</body>
+</html>

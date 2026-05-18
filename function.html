@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Problems with Alerts</title>
+</head>
+<body>
+    <h1>JavaScript Pop-ups Completed!</h1>
+    <p>Refresh the page to run the prompts and alerts again.</p>
+
+    <script>
+        let num1 = parseFloat(prompt("Problem 1: Enter the FIRST number for addition:"));
+        let num2 = parseFloat(prompt("Problem 1: Enter the SECOND number for addition:"));
+        
+        if (isNaN(num1) || isNaN(num2)) {
+            alert("Problem 1 Result: Invalid input. Please enter numbers.");
+        } else {
+            let sum = num1 + num2;
+            alert("Problem 1 Result: \nThe sum of " + num1 + " and " + num2 + " is: " + sum);
+        }
+
+
+
+        
+
+        let checkNum = parseInt(prompt("Problem 2: Enter a number to check if it is ODD or EVEN:"));
+        
+        if (isNaN(checkNum)) {
+            alert("Problem 2 Result: Invalid input.");
+        } else if (checkNum % 2 === 0) {
+            alert("Problem 2 Result: \nThe number " + checkNum + " is EVEN.");
+        } else {
+            alert("Problem 2 Result: \nThe number " + checkNum + " is ODD.");
+        }
+
+        
+        
+        var currentDate = new Date();
+        alert("Current System Date & Time:\n\n" + currentDate.toLocaleString());
+        
+
+        
+        
+        let tableNum = parseInt(prompt("Problem 4: Enter a number for its MULTIPLICATION TABLE:"));
+        
+        if (isNaN(tableNum)) {
+            alert("Problem 4 Result: Invalid input.");
+        } else {
+            let tableResult = "Multiplication Table for " + tableNum + ":\n\n";
+            for (let i = 1; i <= 10; i++) {
+                tableResult += tableNum + " x " + i + " = " + (tableNum * i) + "\n";
+            }
+            alert(tableResult);
+        }
+
+
+        let inputColor = prompt("Enter a background color (e.g., lightblue, pink, #e0ffe0):", "lightblue");
+
+            if (inputColor !== null && inputColor.trim() !== "") 
+            {
+            document.body.style.backgroundColor = inputColor;
+            alert("The background color was changed to: " + inputColor);
+            }
+    </script>
+</body>
+</html>
